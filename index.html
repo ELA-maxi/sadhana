@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sadhana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFE8DC;--sur:#F6F1E8;--br:#4A3426;--sage:#3F5A48;--onsage:#F6F1E8;--ink:#231B16;--gold:#B8975A;--line:rgba(74,52,38,.2);--mut:rgba(35,27,22,.62);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1612;--sur:#251D17;--br:#D8C3AC;--sage:#7FA38B;--onsage:#1C1612;--ink:#EFE8DC;--gold:#C9A96A;--line:rgba(239,232,220,.18);--mut:rgba(239,232,220,.62);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1612;--sur:#251D17;--br:#D8C3AC;--sage:#7FA38B;--onsage:#1C1612;--ink:#EFE8DC;--gold:#C9A96A;--line:rgba(239,232,220,.18);--mut:rgba(239,232,220,.62);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 'DM Sans',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:520px;margin:0 auto;padding:28px 22px 60px}
+h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:38px;line-height:1.08}h2{font-size:26px}
+.mut{color:var(--mut)}.sm{font-size:13px}.gold{color:var(--gold)}
+.q{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:20px;line-height:1.35;color:var(--br);margin:10px 0 0}
+.btn{appearance:none;border:1px solid var(--br);background:var(--br);color:var(--bg);font:500 15px 'DM Sans',sans-serif;padding:14px 22px;border-radius:999px;cursor:pointer;width:100%}
+.btn.o{background:transparent;color:var(--br)}.btn.s{background:var(--sage);border-color:var(--sage);color:var(--onsage)}
+.btn:focus-visible,.chip:focus-visible,.day:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:22px}.row .btn{flex:1}
+.opt{display:block;width:100%;text-align:left;background:var(--sur);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px;cursor:pointer;color:var(--ink);font:inherit}
+.opt.on{border-color:var(--sage);box-shadow:inset 0 0 0 1px var(--sage)}
+.opt b{font:600 22px 'Cormorant Garamond',Georgia,serif;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;font:500 15px 'DM Sans',sans-serif;cursor:pointer}
+.chip.on{background:var(--sage);border-color:var(--sage);color:var(--onsage)}
+input[type=text],input[type=date],input[type=time],textarea{width:100%;background:var(--sur);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;margin-top:10px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;margin-top:18px;font-weight:500}
+.dots{display:flex;gap:6px;margin-bottom:26px}.dots i{height:2px;flex:1;background:var(--line)}.dots i.on{background:var(--gold)}
+.stats{display:flex;gap:26px;margin:22px 0 14px;align-items:flex-end}
+.stats .n{font:600 46px/1 'Cormorant Garamond',Georgia,serif;color:var(--br)}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sage);transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:7px;margin:22px 0}
+.day{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);font:500 12px 'DM Sans',sans-serif;cursor:pointer;padding:0}
+.day.d{background:var(--sage);border-color:var(--sage);color:var(--onsage)}
+.day.t{border-color:var(--br);color:var(--br);border-width:2px}.day.f{opacity:.4;cursor:default}
+.day.sel{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+.panel{background:var(--sur);border:1px solid var(--line);border-radius:22px;padding:22px}
+.note{background:var(--sur);border-left:2px solid var(--gold);padding:12px 14px;margin-top:18px;border-radius:0 12px 12px 0}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
+.ov{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,transparent);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;animation:fi .3s}
+.ov svg{width:210px;height:210px}.ov circle.p{stroke-dasharray:var(--c);stroke-dashoffset:var(--c);animation:dr 1.3s .15s ease-out forwards}
+.ov .big{font:600 72px/1 'Cormorant Garamond',Georgia,serif;color:var(--br);margin-top:-142px;height:142px}
+.ov img{max-width:min(80vw,340px);border-radius:12px;border:1px solid var(--line)}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ov,.ov circle.p{animation:none!important;stroke-dashoffset:0!important}.bar i{transition:none}}
+.sheet{position:fixed;inset:0;background:rgba(35,27,22,.5);z-index:20;display:flex;align-items:flex-end;animation:fi .25s}
+.sh{background:var(--bg);width:100%;max-width:520px;margin:0 auto;border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--gold);animation:up .3s ease-out;max-height:90vh;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.trk{position:relative;height:12px;background:var(--line);border-radius:6px;margin-top:6px}.trk i{position:absolute;top:0;bottom:0;border-radius:6px;min-width:6px}
+.hrow{display:block;width:100%;text-align:left;background:none;border:0;padding:12px 0;color:var(--ink);font:inherit;cursor:pointer}
+.mk{position:relative;height:18px;margin-top:10px}.mk span{position:absolute;font-size:11px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.sheet,.sh{animation:none}}
+:root{--per:#3F5A48;--prof:#4A3426}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--per:#7FA38B;--prof:#D8C3AC}}
+:root[data-theme="dark"]{--per:#7FA38B;--prof:#D8C3AC}
+body.pro{--sage:var(--prof);--onsage:var(--bg)}
+.chip.tb::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--per)}
+.chip.tb.pro::before{background:var(--prof)}.chip.tb.on::before{background:currentColor}
+.day.d.t{color:var(--onsage)}
+.day.t{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
+</style></head><body><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),p=n=>String(n).padStart(2,'0'),K='sadhana-v1';
+const ts=()=>{const d=new Date();return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)};
+const add=(s,n)=>new Date(pd(s)+n*864e5).toISOString().slice(0,10);
+const fmt=s=>new Date(pd(s)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let A={items:[],cur:0};try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.items)A=r;else if(r&&r.days)A={items:[r],cur:0}}catch(e){}
+let S=null;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}};
+let view='home',av=0,hy=new Date().getFullYear(),adding=false,step=0,sel=null;const newD=()=>({track:'personal',days:40,name:'',intent:'',start:ts(),remind:true,time:'06:00'});let D=newD();
+const tabs=()=>'<div class="chips" style="margin:0 0 22px">'+live().map(i=>[A.items[i],i]).map(([s,i])=>'<button class="chip tb '+(s.track=='pro'?'pro ':'')+(i==A.cur?'on':'')+'" data-a="sw" data-v="'+i+'">'+esc(s.name.length>16?s.name.slice(0,15)+'…':s.name)+'</button>').join('')+'<button class="chip" data-a="add">+ Add</button><button class="chip" data-a="hist">History</button></div>';
+function confirmBox(t,m,fn){const o=document.createElement('div');o.className='ov';o.innerHTML='<h2>'+esc(t)+'</h2><p class="mut" style="max-width:300px">'+m+'</p><div class="row" style="width:min(80vw,340px)"><button class="btn o" id="no">Keep it</button><button class="btn" id="yes">Remove</button></div>';document.body.appendChild(o);o.querySelector('#no').onclick=()=>o.remove();o.querySelector('#yes').onclick=()=>{o.remove();fn()}}
+const idx=()=>Math.round((pd(ts())-pd(S.start))/864e5);
+const cnt=()=>Object.keys(S.done).length;
+function streak(){let i=Math.min(idx(),S.days-1);if(!S.done[i])i--;let c=0;while(i>=0&&S.done[i]){c++;i--}return c}
+const PRO='Teaching practice',PER='Personal sadhana';
+
+function wizard(){document.body.className=D.track=='pro'?'pro':'';
+ const dots='<div class="dots">'+[0,1,2,3].map(i=>'<i class="'+(i<=step?'on':'')+'"></i>').join('')+'</div>';
+ let h=dots;
+ if(step==0){
+  h+='<h1>Choose your practice</h1><p class="mut">Two paths, one daily rhythm.</p>'+
+  '<button class="opt '+(D.track=='personal'?'on':'')+'" data-a="track" data-v="personal"><b>Personal sadhana</b><span class="mut">A devotional commitment to yourself.</span></button>'+
+  '<button class="opt '+(D.track=='pro'?'on':'')+'" data-a="track" data-v="pro"><b>Teaching practice</b><span class="mut">Nine days to deepen your skills as a teacher.</span></button>'+
+  '<label>Duration</label><div class="chips">'+(D.track=='pro'?'<button class="chip on" data-a="days" data-v="9">9 days</button>':[11,33,40,108].map(n=>'<button class="chip '+(D.days==n?'on':'')+'" data-a="days" data-v="'+n+'">'+n+' days</button>').join(''))+'</div>';
+ }
+ if(step==1)h+='<h1>Name your sadhana</h1><p class="mut">Something you will recognise on a quiet morning.</p><input type="text" id="nm" maxlength="60" value="'+esc(D.name)+'" placeholder="'+(D.track=='pro'?'Cueing with clarity':'Morning breath and stillness')+'">';
+ if(step==2)h+='<h1>Set your intention</h1><p class="mut">Write it as if it is already unfolding.</p><textarea id="in" maxlength="240" placeholder="I return to my practice with patience and devotion.">'+esc(D.intent)+'</textarea>';
+ if(step==3)h+='<h1>Begin</h1><label for="sd" style="margin-top:6px">Start date</label><input type="date" id="sd" value="'+D.start+'">'+
+  '<div class="note" id="end"></div>'+
+  '<label><input type="checkbox" id="rm" '+(D.remind?'checked':'')+' style="width:auto;margin-right:8px">Remind me every day</label><input type="time" id="tm" value="'+D.time+'" style="max-width:160px">'+
+  '<p class="mut sm">Reminders appear while the app is open. Reminders when the app is closed arrive with the App Store and Play Store version.</p>';
+ h+='<div class="row">'+(step?'<button class="btn o" data-a="back">Back</button>':(S?'<button class="btn o" data-a="cancel">Cancel</button>':(A.items.length?'<button class="btn o" data-a="hist">View history</button>':'')))+'<button class="btn" data-a="next">'+(step==3?'Begin sadhana':'Continue')+'</button></div>';
+ $('#app').innerHTML=h;
+ if(step==3)endNote();
+}
+const endNote=()=>{const e=$('#end');if(e&&D.start)e.innerHTML='Your sadhana runs <b>'+D.days+' days</b>, from '+fmt(D.start)+' to <b>'+fmt(add(D.start,D.days-1))+'</b>.'};
+
+function home(){
+ const n=S.days,t=idx(),d=cnt(),pro=S.track=='pro';document.body.className=pro?'pro':'';
+ if(sel===null)sel=Math.max(0,Math.min(t,n-1));
+ const [c0,c1]=[0,0];
+ let h=tabs()+'<div style="margin:-6px 0 18px"><span class="serif" style="font-size:22px;color:var(--br)">'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</span></div><p class="gold" style="margin:0 0 6px">'+(pro?TEACH:PERS)+'</p><h1>'+esc(S.name)+'</h1><p class="q">'+esc(S.intent)+'</p>'+
+ '<div class="stats"><div><div class="n">'+streak()+'</div><div class="mut sm">day streak</div></div><div><div class="n">'+d+'<span class="mut sm"> / '+n+'</span></div><div class="mut sm">days completed</div></div><div class="sm mut" style="margin-left:auto;text-align:right">Ends<br>'+fmt(add(S.start,n-1))+'</div></div>'+
+ '<div class="bar"><i style="width:'+(d/n*100)+'%"></i></div>';
+ if(d==n)h+='<div class="note"><b class="serif" style="font-size:22px">Sadhana complete.</b><br>You showed up '+n+' times. Share what you built.</div>';
+ else if(t<0)h+='<div class="note">Your sadhana begins on '+fmt(S.start)+'.</div>';
+ else if(t>=n)h+='<div class="note">The '+n+' days have ended. You completed '+d+'.</div>';
+ else if(S.remind&&!S.done[t]&&nowHM()>=S.time)h+='<div class="note">Today’s practice is waiting for you.</div>';
+ h+='<div class="grid">'+Array.from({length:n},(_,i)=>'<button class="day '+(S.done[i]?'d ':'')+(i==t?'t ':'')+(i>t?'f ':'')+'" data-a="sel" data-v="'+i+'" aria-label="Day '+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>';
+ const fin=d==n||t>=n;
+ h+='<p class="mut sm" style="margin-top:-8px">Tap a day to log your practice and reflection.</p><div class="foot">'+(fin?'<button class="btn s" data-a="arc">Move to archive</button>':'')+'<button class="btn" data-a="share">Share my progress</button>'+
+ '<details><summary style="cursor:pointer;font-weight:500;color:var(--br);padding:6px 0">Settings<span class="mut sm" style="font-weight:400"> (reminder '+(S.remind?'on at '+S.time:'off')+')</span></summary><label style="margin:10px 0 0"><input type="checkbox" id="rm2" '+(S.remind?'checked':'')+' style="width:auto;margin-right:8px">Remind me every day</label><input type="time" id="tm2" value="'+S.time+'" style="max-width:160px"><div><button data-a="rem" style="background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:13px;padding:16px 0 4px;cursor:pointer">Delete this sadhana</button></div></details></div>';
+ $('#app').innerHTML=h;
+}
+const TEACH='Teaching practice',PERS='Personal sadhana',nowHM=()=>{const d=new Date();return p(d.getHours())+':'+p(d.getMinutes())};
+const render=()=>view=='hist'?hist():view=='arch'?archV():S&&!adding?home():wizard();
+
+function celebrate(){
+ const n=S.days,d=cnt(),C=2*Math.PI*88,o=document.createElement('div');o.className='ov';
+ o.innerHTML='<svg viewBox="0 0 200 200" style="--c:'+C+'"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="6"/><circle class="p" cx="100" cy="100" r="88" fill="none" stroke="var(--sage)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 100 100)" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C*(1-d/n)+'"/></svg><div class="big">'+d+'</div><h2 style="margin-top:22px">'+d+(d==1?' day':' days')+' completed</h2><p class="mut">'+streak()+'-day streak. '+(n-d)+' to go.</p>';
+ o.onclick=()=>o.remove();document.body.appendChild(o);setTimeout(()=>o.remove(),2800);
+ const c=o.querySelector('circle.p');c.style.strokeDashoffset=C;c.animate([{strokeDashoffset:C},{strokeDashoffset:C*(1-d/n)}],{duration:1300,delay:150,fill:'forwards',easing:'ease-out'});
+}
+
+function wrap(x,t,cx,y,w,lh){let l='';for(const w1 of t.split(' ')){const tt=l?l+' '+w1:w1;if(x.measureText(tt).width>w&&l){x.fillText(l,cx,y);y+=lh;l=w1}else l=tt}x.fillText(l,cx,y);return y}
+async function share(){
+ try{await Promise.all([document.fonts.load('600 80px "Cormorant Garamond"'),document.fonts.load('italic 500 40px "Cormorant Garamond"'),document.fonts.load('500 30px "DM Sans"')])}catch(e){}
+ const nm=S.name,n=S.days,d=cnt(),c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+ const SER='"Cormorant Garamond",Georgia,serif',SAN='"DM Sans",system-ui,sans-serif';
+ x.fillStyle='#EFE8DC';x.fillRect(0,0,1080,1350);x.strokeStyle='#B8975A';x.lineWidth=2;x.strokeRect(44,44,992,1262);
+ x.textAlign='center';
+ const AC=S.track=='pro'?'#4A3426':'#3F5A48',cx=540,cy=545,R=300,N=n+1,G='#B8975A',left=n-d;
+ x.fillStyle=G;x.font='italic 500 62px '+SER;x.fillText(d==n?'Sadhana complete':left+(left==1?' day to go':' days to go'),540,150);
+ x.strokeStyle='rgba(184,151,90,.55)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ const br=Math.min(40,2*Math.PI*R/N*.4),gr=Math.min(52,Math.max(br*1.5,24)),y0=cy+R+gr-4;
+ x.lineCap='round';x.strokeStyle=G;x.lineWidth=4;x.beginPath();x.moveTo(cx,y0);x.lineTo(cx,y0+20);x.stroke();
+ x.fillStyle=G;x.beginPath();x.arc(cx,y0+34,13,0,7);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.arc(cx-4,y0+29,4.5,0,7);x.fill();
+ x.fillStyle='#A98A4E';x.beginPath();x.roundRect(cx-9,y0+46,18,15,4);x.fill();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.beginPath();x.moveTo(cx-9,y0+51);x.lineTo(cx+9,y0+51);x.moveTo(cx-9,y0+56);x.lineTo(cx+9,y0+56);x.stroke();
+ for(let k=-10;k<=10;k++){x.strokeStyle=k%2?G:'#D2B880';x.lineWidth=2.6;x.beginPath();x.moveTo(cx+k*.9,y0+60);x.quadraticCurveTo(cx+k*2.6,y0+98,cx+k*4.4,y0+138);x.stroke()}
+ x.strokeStyle='#A98A4E';x.lineWidth=5;x.beginPath();x.moveTo(cx-9,y0+66);x.lineTo(cx+9,y0+66);x.stroke();x.lineCap='butt';
+ for(let i=0;i<n;i++){const an=Math.PI/2+(i+1)*2*Math.PI/N,px=cx+R*Math.cos(an),py=cy+R*Math.sin(an);x.beginPath();x.arc(px,py,br,0,7);
+  if(S.done[i]){x.fillStyle=AC;x.fill();x.beginPath();x.arc(px-br*.3,py-br*.3,br*.32,0,7);x.fillStyle='rgba(239,232,220,.28)';x.fill()}
+  else{x.fillStyle='#EFE8DC';x.fill();x.strokeStyle='rgba(74,52,38,.35)';x.lineWidth=2;x.stroke()}}
+ x.beginPath();x.arc(cx,cy+R,gr,0,7);x.fillStyle=G;x.fill();x.beginPath();x.arc(cx-gr*.3,cy+R-gr*.3,gr*.3,0,7);x.fillStyle='rgba(255,255,255,.3)';x.fill();
+ const sk=streak(),nb=cy+(sk>1?6:33);
+ x.fillStyle='#4A3426';x.font='600 210px '+SER;x.fillText(d,540,nb);
+ x.fillStyle='rgba(35,27,22,.62)';x.font='500 34px '+SAN;x.fillText('of '+n+' days',540,nb+60);
+ if(sk>1){x.fillStyle=AC;x.font='500 30px '+SAN;x.fillText(sk+'-day streak',540,nb+114)}
+ x.fillStyle='#231B16';x.font='600 70px '+SER;const ny=wrap(x,nm,540,1110,840,76);
+ x.fillStyle='rgba(35,27,22,.62)';x.font='400 28px '+SAN;x.fillText(fmt(S.start)+' to '+fmt(add(S.start,n-1)),540,ny+62);
+ const url=c.toDataURL('image/png'),o=document.createElement('div');o.className='ov';
+ o.innerHTML='<img src="'+url+'" alt="Progress card"><p class="mut sm" style="margin:14px 0 0">Press and hold the image to save it.</p><div class="row" style="width:min(80vw,340px)"><button class="btn o" id="cl">Close</button><button class="btn" id="sh">Share</button></div>';
+ document.body.appendChild(o);o.querySelector('#cl').onclick=()=>o.remove();
+ o.querySelector('#sh').onclick=async()=>{try{const b=await (await fetch(url)).blob(),f=new File([b],'sadhana.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:nm});else if(navigator.share)await navigator.share({text:'I have completed '+d+' of '+n+' days of '+nm+'.'})}catch(e){}};
+}
+
+const live=()=>A.items.map((s,i)=>i).filter(i=>!A.items[i].arch);
+function pick(){const l=live();A.cur=l.length?(l.includes(A.cur)?A.cur:l[0]):0;S=l.length?A.items[A.cur]:null}
+const dn=s=>Object.keys(s.done).length,closeSheet=()=>{const e=document.querySelector('.sheet');if(e)e.remove()};
+function sheet(i){
+ const pro=S.track=='pro',o=document.createElement('div');o.className='sheet';
+ o.innerHTML='<div class="sh"><h2>Day '+(i+1)+' of '+S.days+'</h2><div class="mut sm">'+fmt(add(S.start,i))+'</div><label for="rf">'+(pro?'What did you practise or teach today?':'Reflection')+'</label><textarea id="rf" placeholder="'+(pro?'A cue that landed, a moment of hesitation, what to refine tomorrow.':'What did you notice today?')+'"></textarea><div class="row"><button class="btn o" data-a="xs">Close</button><button class="btn '+(S.done[i]?'o':'s')+'" data-a="tog">'+(S.done[i]?'Completed, tap to undo':'Mark day '+(i+1)+' complete')+'</button></div></div>';
+ o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);o.querySelector('#rf').value=S.notes[i]||'';
+}
+function hist(){
+ document.body.className='';
+ const y0=pd(hy+'-01-01'),tot=(pd((hy+1)+'-01-01')-y0)/864e5,L=d=>d/tot*100;
+ let pr=0;A.items.forEach(s=>Object.keys(s.done).forEach(k=>{if(add(s.start,+k).slice(0,4)==hy)pr++}));
+ const rows=A.items.map((s,i)=>{const a=(pd(s.start)-y0)/864e5;return{s,i,a,b:a+s.days}}).filter(r=>r.b>0&&r.a<tot).sort((x,y)=>x.a-y.a);
+ const ar=A.items.map((s,i)=>i).filter(i=>A.items[i].arch).sort((x,y)=>pd(A.items[y].start)-pd(A.items[x].start));
+ let h='<div class="chips" style="margin:0 0 22px"><button class="chip" data-a="hback">'+(S?'Back to practice':'Home')+'</button><button class="chip" data-a="add">+ Add</button></div><h1>Your year</h1>'+
+ '<div class="row" style="align-items:center;margin-top:14px"><button class="chip" data-a="yr" data-v="-1" aria-label="Previous year">‹</button><div class="serif" style="font-size:30px;flex:1;text-align:center">'+hy+'</div><button class="chip" data-a="yr" data-v="1" aria-label="Next year">›</button></div>'+
+ '<p class="mut" style="text-align:center">'+rows.length+(rows.length==1?' sadhana, ':' sadhanas, ')+pr+' days practised</p>'+
+ '<div class="mk">'+'JFMAMJJASOND'.split('').map((c,m)=>'<span style="left:'+L((pd(hy+'-'+p(m+1)+'-01')-y0)/864e5)+'%">'+c+'</span>').join('')+'</div>';
+ h+=rows.length?rows.map(r=>{const s=r.s;return '<button class="hrow" data-a="open" data-v="'+r.i+'"><div class="sm"><b>'+esc(s.name)+'</b> <span class="mut">'+dn(s)+' of '+s.days+' days'+(s.arch?'':', in progress')+'</span></div><div class="trk"><i style="left:'+L(Math.max(r.a,0))+'%;width:'+L(Math.min(r.b,tot)-Math.max(r.a,0))+'%;background:'+(s.track=='pro'?'var(--prof)':'var(--per)')+'"></i></div></button>'}).join(''):'<p class="mut">No sadhanas in '+hy+' yet.</p>';
+ h+='<p class="sm mut" style="margin-top:6px"><span style="color:var(--per)">Personal sadhana</span> and <span style="color:var(--prof)">teaching practice</span></p><h2 style="margin-top:30px">Archive</h2>'+(ar.length?ar.map(i=>{const s=A.items[i];return '<button class="opt" data-a="open" data-v="'+i+'"><b>'+esc(s.name)+'</b><span class="mut sm">'+fmt(s.start)+' to '+fmt(add(s.start,s.days-1))+'. '+dn(s)+' of '+s.days+' days.</span></button>'}).join(''):'<p class="mut">Finished sadhanas will rest here, with your reflections.</p>');
+ $('#app').innerHTML=h}
+function archV(){
+ document.body.className=A.items[av].track=='pro'?'pro':'';const s=A.items[av],n=s.days,d=dn(s),ks=Object.keys(s.notes).map(Number).filter(k=>(s.notes[k]||'').trim()).sort((a,b)=>a-b);
+ $('#app').innerHTML='<div class="chips" style="margin:0 0 22px"><button class="chip" data-a="hist">History</button></div><p class="gold" style="margin:0 0 6px">'+(s.track=='pro'?TEACH:PERS)+'</p><h1>'+esc(s.name)+'</h1><p class="q">'+esc(s.intent)+'</p>'+
+ '<div class="stats"><div><div class="n">'+d+'<span class="mut sm"> / '+n+'</span></div><div class="mut sm">days completed</div></div><div class="sm mut" style="margin-left:auto;text-align:right">'+fmt(s.start)+'<br>to '+fmt(add(s.start,n-1))+'</div></div>'+
+ '<div class="grid">'+Array.from({length:n},(_,i)=>'<span class="day '+(s.done[i]?'d':'')+'" style="display:flex;align-items:center;justify-content:center;cursor:default">'+(i+1)+'</span>').join('')+'</div><h2>Reflections</h2>'+
+ (ks.length?ks.map(k=>'<div class="note"><div class="mut sm">Day '+(k+1)+', '+fmt(add(s.start,k))+'</div><div style="white-space:pre-wrap">'+esc(s.notes[k])+'</div></div>').join(''):'<p class="mut">No reflections were written.</p>')+
+ '<div class="foot"><button class="btn" data-a="ashare">Share my progress</button><button class="btn o" data-a="unarc">Move back to active</button><button class="btn o" data-a="adel">Delete from archive</button></div>'}
+async function ask(){try{if('Notification'in window&&Notification.permission=='default')await Notification.requestPermission()}catch(e){}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a=='track'){D.track=v;D.days=v=='pro'?9:(D.days==9?40:D.days);wizard()}
+ else if(a=='days'){D.days=+v;wizard()}
+ else if(a=='back'){grab();step--;wizard()}
+ else if(a=='next'){grab();if(step==1&&!D.name.trim()){$('#nm').focus();return}
+  if(step==2&&!D.intent.trim()){$('#in').focus();return}
+  if(step<3){step++;wizard();return}
+  S={id:Date.now(),track:D.track,days:D.days,name:D.name.trim(),intent:D.intent.trim(),start:D.start||ts(),remind:D.remind,time:D.time,done:{},notes:{}};A.items.push(S);A.cur=A.items.length-1;adding=false;view='home';save();if(S.remind)ask();sel=null;home();scrollTo(0,0)}
+ else if(a=='sel'){if(+v<=idx()){sel=+v;sheet(+v)}}
+ else if(a=='tog'){closeSheet();if(S.done[sel]){delete S.done[sel]}else{S.done[sel]=1;save();home();celebrate();return}save();home()}
+ else if(a=='share')share();
+ else if(a=='sw'){A.cur=+v;S=A.items[A.cur];sel=null;save();home()}
+ else if(a=='xs')closeSheet();
+ else if(a=='hist'){view='hist';hist();scrollTo(0,0)}
+ else if(a=='hback'){view='home';render();scrollTo(0,0)}
+ else if(a=='yr'){hy+=+v;hist()}
+ else if(a=='open'){const i=+v;if(A.items[i].arch){av=i;view='arch'}else{A.cur=i;S=A.items[i];view='home';sel=null}render();scrollTo(0,0)}
+ else if(a=='arc'){S.arch=Date.now();hy=+S.start.slice(0,4);pick();view='hist';sel=null;save();hist();scrollTo(0,0)}
+ else if(a=='unarc'){const s=A.items[av];s.arch=0;A.cur=av;S=s;view='home';sel=null;save();render();scrollTo(0,0)}
+ else if(a=='adel'){confirmBox('Delete “'+A.items[av].name+'”?','This deletes its progress and reflections. It can’t be undone.',()=>{const k=S;A.items.splice(av,1);A.cur=Math.max(0,A.items.indexOf(k));pick();view='hist';save();hist()})}
+ else if(a=='ashare'){(async()=>{const k=S;S=A.items[av];try{await share()}finally{S=k}})()}
+ else if(a=='add'){view='home';adding=true;D=newD();step=0;wizard();scrollTo(0,0)}
+ else if(a=='cancel'){adding=false;home()}
+ else if(a=='rem'){confirmBox('Remove “'+S.name+'”?','This deletes its progress and reflections. It can’t be undone.',()=>{A.items.splice(A.cur,1);A.cur=0;pick();adding=false;sel=null;D=newD();step=0;save();render();scrollTo(0,0)})}
+});
+function grab(){const g=id=>document.getElementById(id);if(g('nm'))D.name=g('nm').value;if(g('in'))D.intent=g('in').value;if(g('sd')&&g('sd').value)D.start=g('sd').value;if(g('rm'))D.remind=g('rm').checked;if(g('tm')&&g('tm').value)D.time=g('tm').value}
+document.addEventListener('input',e=>{
+ if(e.target.id=='rf'){S.notes[sel]=e.target.value;save()}
+ if(e.target.id=='sd'){D.start=e.target.value;endNote()}
+ if(e.target.id=='tm'||e.target.id=='rm')grab();
+ if(e.target.id=='tm2'&&e.target.value){S.time=e.target.value;save()}
+});
+document.addEventListener('change',e=>{if(e.target.id=='rm2'){S.remind=e.target.checked;save();if(S.remind)ask()}});
+setInterval(()=>{try{if(!('Notification'in window)||Notification.permission!='granted')return;A.items.forEach(s=>{const t=Math.round((pd(ts())-pd(s.start))/864e5);if(s.remind&&!s.arch&&nowHM()==s.time&&s.lastN!=ts()&&t>=0&&t<s.days&&!s.done[t]){s.lastN=ts();save();new Notification(s.name+': day '+(t+1),{body:s.intent})}})}catch(e){}},20000);
+pick();render();
+</script></body></html>
