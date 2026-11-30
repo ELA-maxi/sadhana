@@ -62,14 +62,13 @@ body.pro{--sage:var(--prof);--onsage:var(--bg)}
 .chip.tb.pro::before{background:var(--prof)}.chip.tb.on::before{background:currentColor}
 .day.d.t{color:var(--onsage)}
 .day.t{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);max-width:520px;margin:0 auto;padding:12px 22px 4px;display:flex;align-items:center;justify-content:space-between}
-.bb{background:none;border:0;color:var(--br);padding:8px;margin:-8px;cursor:pointer;display:flex}.bb:focus-visible,.mi:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-#dt{font-size:20px;color:var(--br)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);max-width:520px;margin:0 auto;padding:12px 22px 0;display:flex;align-items:center;gap:10px}#tb{margin:0;flex:1}
+.bb{background:none;border:0;color:var(--br);padding:8px;margin:0 -8px 0 0;flex-shrink:0;cursor:pointer;display:flex}.bb:focus-visible,.mi:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .dr{position:fixed;inset:0;background:rgba(35,27,22,.5);z-index:20;animation:fi .25s}
 .dr nav{background:var(--bg);width:min(290px,82vw);height:100%;padding:calc(20px + env(safe-area-inset-top,0px)) 22px 22px;border-right:2px solid var(--gold);animation:sl .25s ease-out}
 .mi{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;color:var(--ink);font:600 24px 'Cormorant Garamond',Georgia,serif;cursor:pointer}.mi.on{color:var(--sage)}.mi span{font:400 13px 'DM Sans',sans-serif;color:var(--mut);align-self:center}
 @keyframes sl{from{transform:translateX(-30px);opacity:0}}@media(prefers-reduced-motion:reduce){.dr nav{animation:none}}
-</style></head><body><header><button class="bb" data-a="menu" aria-label="Menu" aria-haspopup="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="dt" class="serif"></span></header><main id="app"></main>
+</style></head><body><header><div id="tb" class="chips"></div><button class="bb" data-a="menu" aria-label="Menu" aria-haspopup="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header><main id="app"></main>
 <script>
 const $=s=>document.querySelector(s),p=n=>String(n).padStart(2,'0'),K='sadhana-v1';
 const ts=()=>{const d=new Date();return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
@@ -81,14 +80,14 @@ let A={items:[],cur:0};try{const r=JSON.parse(localStorage.getItem(K));if(r&&r.i
 let S=null;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}};
 let view='home',av=0,ht='personal',hy=new Date().getFullYear(),adding=false,step=0,sel=null;const newD=()=>({track:'personal',days:40,name:'',intent:'',start:ts(),remind:true,time:'06:00'});let D=newD();
-const tabs=()=>'<div class="chips" style="margin:0 0 22px">'+live().map(i=>[A.items[i],i]).map(([s,i])=>'<button class="chip tb '+(s.track=='pro'?'pro ':'')+(i==A.cur?'on':'')+'" data-a="sw" data-v="'+i+'">'+esc(s.name.length>16?s.name.slice(0,15)+'…':s.name)+'</button>').join('')+'<button class="chip" data-a="add">+ Add</button></div>';
+const tabs=()=>live().map(i=>[A.items[i],i]).map(([s,i])=>'<button class="chip tb '+(s.track=='pro'?'pro ':'')+(i==A.cur?'on':'')+'" data-a="sw" data-v="'+i+'">'+esc(s.name.length>16?s.name.slice(0,15)+'…':s.name)+'</button>').join('')+'<button class="chip" data-a="add">+ Add</button>';
 function confirmBox(t,m,fn){const o=document.createElement('div');o.className='ov';o.innerHTML='<h2>'+esc(t)+'</h2><p class="mut" style="max-width:300px">'+m+'</p><div class="row" style="width:min(80vw,340px)"><button class="btn o" id="no">Keep it</button><button class="btn" id="yes">Remove</button></div>';document.body.appendChild(o);o.querySelector('#no').onclick=()=>o.remove();o.querySelector('#yes').onclick=()=>{o.remove();fn()}}
 const idx=()=>Math.round((pd(ts())-pd(S.start))/864e5);
 const cnt=()=>Object.keys(S.done).length;
 function streak(){let i=Math.min(idx(),S.days-1);if(!S.done[i])i--;let c=0;while(i>=0&&S.done[i]){c++;i--}return c}
 const PRO='Teaching practice',PER='Personal sadhana';
 
-function wizard(){document.body.className=D.track=='pro'?'pro':'';
+function wizard(){hd();document.body.className=D.track=='pro'?'pro':'';
  const dots='<div class="dots">'+[0,1,2,3].map(i=>'<i class="'+(i<=step?'on':'')+'"></i>').join('')+'</div>';
  let h=dots;
  if(step==0){
@@ -113,7 +112,7 @@ function home(){
  const n=S.days,t=idx(),d=cnt(),pro=S.track=='pro';document.body.className=pro?'pro':'';
  if(sel===null)sel=Math.max(0,Math.min(t,n-1));
  const [c0,c1]=[0,0];
- let h=tabs()+'<p class="gold" style="margin:0 0 6px">'+(pro?TEACH:PERS)+'</p><h1>'+esc(S.name)+'</h1><p class="q">'+esc(S.intent)+'</p>'+
+ hd(tabs());let h='<p class="gold" style="margin:0 0 6px">'+(pro?TEACH:PERS)+'</p><h1>'+esc(S.name)+'</h1><p class="q">'+esc(S.intent)+'</p>'+
  '<div class="stats"><div><div class="n">'+streak()+'</div><div class="mut sm">day streak</div></div><div><div class="n">'+d+'<span class="mut sm"> / '+n+'</span></div><div class="mut sm">days completed</div></div><div class="sm mut" style="margin-left:auto;text-align:right">Ends<br>'+fmt(add(S.start,n-1))+'</div></div>'+
  '<div class="bar"><i style="width:'+(d/n*100)+'%"></i></div>';
  if(d==n)h+='<div class="note"><b class="serif" style="font-size:22px">Sadhana complete.</b><br>You showed up '+n+' times. Share what you built.</div>';
@@ -175,7 +174,7 @@ function sheet(i){
  o.innerHTML='<div class="sh"><h2>Day '+(i+1)+' of '+S.days+'</h2><div class="mut sm">'+fmt(add(S.start,i))+'</div><label for="rf">'+(pro?'What did you practise or teach today?':'Reflection')+'</label><textarea id="rf" placeholder="'+(pro?'A cue that landed, a moment of hesitation, what to refine tomorrow.':'What did you notice today?')+'"></textarea><div class="row"><button class="btn o" data-a="xs">Close</button><button class="btn '+(S.done[i]?'o':'s')+'" data-a="tog">'+(S.done[i]?'Completed, tap to undo':'Mark day '+(i+1)+' complete')+'</button></div></div>';
  o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);o.querySelector('#rf').value=S.notes[i]||'';
 }
-function hist(){
+function hist(){hd();
  document.body.className=ht=='pro'?'pro':'';
  const y0=pd(hy+'-01-01'),tot=(pd((hy+1)+'-01-01')-y0)/864e5,L=d=>d/tot*100;
  let pr=0;A.items.filter(s=>s.track==ht).forEach(s=>Object.keys(s.done).forEach(k=>{if(add(s.start,+k).slice(0,4)==hy)pr++}));
@@ -186,23 +185,23 @@ function hist(){
  '<div class="mk">'+'JFMAMJJASOND'.split('').map((c,m)=>'<span style="left:'+L((pd(hy+'-'+p(m+1)+'-01')-y0)/864e5)+'%">'+c+'</span>').join('')+'</div>';
  h+=rows.length?rows.map(r=>{const s=r.s;return '<button class="hrow" data-a="open" data-v="'+r.i+'"><div class="sm"><b>'+esc(s.name)+'</b> <span class="mut">'+dn(s)+' of '+s.days+' days'+(s.arch?'':', in progress')+'</span></div><div class="trk"><i style="left:'+L(Math.max(r.a,0))+'%;width:'+L(Math.min(r.b,tot)-Math.max(r.a,0))+'%;background:'+(s.track=='pro'?'var(--prof)':'var(--per)')+'"></i></div></button>'}).join(''):'<p class="mut">No sadhanas in '+hy+' yet.</p>';
  $('#app').innerHTML=h}
-function archV(){
+function archV(){hd();
  document.body.className=A.items[av].track=='pro'?'pro':'';const s=A.items[av],n=s.days,d=dn(s),ks=Object.keys(s.notes).map(Number).filter(k=>(s.notes[k]||'').trim()).sort((a,b)=>a-b);
  $('#app').innerHTML='<div class="chips" style="margin:0 0 22px"><button class="chip" data-a="nav" data-v="archl">‹ Archive</button></div><p class="gold" style="margin:0 0 6px">'+(s.track=='pro'?TEACH:PERS)+'</p><h1>'+esc(s.name)+'</h1><p class="q">'+esc(s.intent)+'</p>'+
  '<div class="stats"><div><div class="n">'+d+'<span class="mut sm"> / '+n+'</span></div><div class="mut sm">days completed</div></div><div class="sm mut" style="margin-left:auto;text-align:right">'+fmt(s.start)+'<br>to '+fmt(add(s.start,n-1))+'</div></div>'+
  '<div class="grid">'+Array.from({length:n},(_,i)=>'<span class="day '+(s.done[i]?'d':'')+'" style="display:flex;align-items:center;justify-content:center;cursor:default">'+(i+1)+'</span>').join('')+'</div><h2>Reflections</h2>'+
  (ks.length?ks.map(k=>'<div class="note"><div class="mut sm">Day '+(k+1)+', '+fmt(add(s.start,k))+'</div><div style="white-space:pre-wrap">'+esc(s.notes[k])+'</div></div>').join(''):'<p class="mut">No reflections were written.</p>')+
  '<div class="foot"><button class="btn" data-a="ashare">Share my progress</button><button class="btn o" data-a="unarc">Move back to active</button><button class="btn o" data-a="adel">Delete from archive</button></div>'}
-const setDt=()=>{$('#dt').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
+const hd=t=>{$('#tb').innerHTML=t||''};
 const closeMenu=()=>{const e=document.querySelector('.dr');if(e)e.remove()};
 function menu(){if(document.querySelector('.dr'))return closeMenu();
  const c=view=='arch'?'archl':view,n=A.items.filter(s=>s.arch).length,o=document.createElement('div');o.className='dr';
  o.innerHTML='<nav>'+[['home','Practice',''],['hist','History',''],['archl','Archive',n||''],['set','Settings','']].map(([k,l,x])=>'<button class="mi '+(k==c?'on':'')+'" data-a="nav" data-v="'+k+'">'+l+'<span>'+x+'</span></button>').join('')+'</nav>';
  o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o)}
-function archL(){document.body.className='';
+function archL(){hd();document.body.className='';
  const ar=A.items.map((s,i)=>i).filter(i=>A.items[i].arch).sort((x,y)=>pd(A.items[y].start)-pd(A.items[x].start));
  $('#app').innerHTML='<h1>Archive</h1><p class="mut">Finished sadhanas rest here, with your reflections.</p>'+(ar.length?ar.map(i=>{const s=A.items[i];return '<button class="opt" data-a="open" data-v="'+i+'"><b>'+esc(s.name)+'</b><span class="mut sm">'+(s.track=='pro'?'Teaching':'Personal')+' · '+fmt(s.start)+' to '+fmt(add(s.start,s.days-1))+'. '+dn(s)+' of '+s.days+' days.</span></button>'}).join(''):'<p class="mut">Nothing archived yet.</p>')}
-function setV(){document.body.className=S&&S.track=='pro'?'pro':'';
+function setV(){hd();document.body.className=S&&S.track=='pro'?'pro':'';
  $('#app').innerHTML='<h1>Settings</h1>'+(S?'<p class="gold" style="margin:6px 0 0">'+esc(S.name)+'</p><label style="margin:18px 0 0"><input type="checkbox" id="rm2" '+(S.remind?'checked':'')+' style="width:auto;margin-right:8px">Remind me every day</label><input type="time" id="tm2" value="'+S.time+'" style="max-width:160px"><p class="mut sm">Reminders appear while the app is open.</p><div class="foot"><button class="btn o" data-a="rem">Delete this sadhana</button></div>':'<p class="mut">Start a sadhana to adjust its reminders.</p>')}
 async function ask(){try{if('Notification'in window&&Notification.permission=='default')await Notification.requestPermission()}catch(e){}}
 document.addEventListener('click',e=>{
@@ -242,6 +241,6 @@ document.addEventListener('input',e=>{
  if(e.target.id=='tm2'&&e.target.value){S.time=e.target.value;save()}
 });
 document.addEventListener('change',e=>{if(e.target.id=='rm2'){S.remind=e.target.checked;save();if(S.remind)ask()}});
-setInterval(()=>{setDt();try{if(!('Notification'in window)||Notification.permission!='granted')return;A.items.forEach(s=>{const t=Math.round((pd(ts())-pd(s.start))/864e5);if(s.remind&&!s.arch&&nowHM()==s.time&&s.lastN!=ts()&&t>=0&&t<s.days&&!s.done[t]){s.lastN=ts();save();new Notification(s.name+': day '+(t+1),{body:s.intent})}})}catch(e){}},20000);
-setDt();pick();render();
+setInterval(()=>{try{if(!('Notification'in window)||Notification.permission!='granted')return;A.items.forEach(s=>{const t=Math.round((pd(ts())-pd(s.start))/864e5);if(s.remind&&!s.arch&&nowHM()==s.time&&s.lastN!=ts()&&t>=0&&t<s.days&&!s.done[t]){s.lastN=ts();save();new Notification(s.name+': day '+(t+1),{body:s.intent})}})}catch(e){}},20000);
+pick();render();
 </script></body></html>
